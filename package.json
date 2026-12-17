@@ -1,0 +1,51 @@
+{
+  "name": "flip04",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node scripts/stage.mjs pages && vite",
+    "build": "node scripts/stage.mjs pages && tsc && vite build && node scripts/check-pages.mjs",
+    "preview": "vite preview",
+    "convert": "node scripts/convert.mjs",
+    "test": "node scripts/stage.mjs pages && tsx --test tests/*.test.ts",
+    "e2e": "playwright test",
+    "phone": "node scripts/phone.mjs",
+    "webkit": "tsx tests/webkit.ts",
+    "build:private": "node scripts/stage.mjs private && tsc && vite build --mode private",
+    "dev:private": "node scripts/stage.mjs private && vite --mode private",
+    "preview:private": "vite preview --mode private --port 4185",
+    "test:private": "node scripts/stage.mjs private && tsx --test tests/*.test.ts",
+    "test:update": "node tests/update.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "description": "Flip04 — nauka teorii INF.04",
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "dexie": "^4.4.7",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vite-plugin-pwa": "^2.0.0"
+  },
+  "private": true,
+  "type": "module",
+  "overrides": {
+    "glob": "14.0.9",
+    "minimatch": "11.0.13"
+  }
+}

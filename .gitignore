@@ -1,0 +1,17 @@
+﻿node_modules/
+test-results/
+playwright-report/
+source/
+private/
+.generated/
+dist/
+dist-private/
+*.sql
+*.pem
+*.key
+.env*
+*.zip
+podglad/
+src/questions.json
+public/images/
+

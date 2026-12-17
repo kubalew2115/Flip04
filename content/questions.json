@@ -1,0 +1,416 @@
+﻿[
+  {
+    "id": 1,
+    "text": "Która metoda tablicy w JavaScript tworzy nową tablicę z wyników przekształcenia każdego elementu?",
+    "answers": ["find", "map", "some", "push"],
+    "correct": "B"
+  },
+  {
+    "id": 2,
+    "text": "Jaką wartość zwróci pokazana funkcja dla argumentu 7?",
+    "answers": ["7", "12", "16", "20"],
+    "correct": "C",
+    "image": "funkcja.svg"
+  },
+  {
+    "id": 3,
+    "text": "Wyszukiwanie binarne działa na tablicy liczb. Który warunek pozwala odrzucić połowę zakresu po porównaniu ze środkowym elementem?",
+    "answers": [
+      "Tablica zawiera tylko liczby dodatnie",
+      "Elementy są uporządkowane rosnąco",
+      "Długość jest potęgą dwójki",
+      "Elementy są różne"
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 4,
+    "text": "Na stos włożono kolejno 4, 8 i 3. Następnie zdjęto jeden element i włożono 6. Co zwróci kolejne zdjęcie elementu?",
+    "answers": ["4", "8", "3", "6"],
+    "correct": "D"
+  },
+  {
+    "id": 5,
+    "text": "Drukarka pobiera zlecenia w kolejności ich przyjęcia. Która struktura odwzorowuje ten mechanizm?",
+    "answers": ["Stos", "Drzewo BST", "Zbiór", "Kolejka FIFO"],
+    "correct": "D"
+  },
+  {
+    "id": 6,
+    "text": "Ile razy wykona się ciało pętli for (int i = 1; i < 10; i += 3) w C#?",
+    "answers": ["4", "9", "10", "3"],
+    "correct": "D"
+  },
+  {
+    "id": 7,
+    "text": "Ile wynosi reszta z dzielenia całkowitego 29 przez 6?",
+    "answers": ["3", "5", "4", "6"],
+    "correct": "B"
+  },
+  {
+    "id": 8,
+    "text": "Jaką złożoność czasową ma wyszukiwanie liniowe w nieposortowanej tablicy n elementów w najgorszym przypadku?",
+    "answers": ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+    "correct": "C"
+  },
+  {
+    "id": 9,
+    "text": "Która technika polega na wywołaniu funkcji przez nią samą dla mniejszego problemu?",
+    "answers": ["Hermetyzacja", "Przeciążanie", "Serializacja", "Rekurencja"],
+    "correct": "D"
+  },
+  {
+    "id": 10,
+    "text": "Po co w algorytmie rekurencyjnym definiuje się przypadek bazowy?",
+    "answers": [
+      "Aby posortować parametry",
+      "Aby zakończyć kolejne wywołania",
+      "Aby wymusić równoległość",
+      "Aby ukryć argumenty"
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 11,
+    "text": "Który modyfikator C# ogranicza dostęp do pola do kodu zawierającego je typu, w tym jego typów zagnieżdżonych?",
+    "answers": ["public", "protected", "internal", "private"],
+    "correct": "D"
+  },
+  {
+    "id": 12,
+    "text": "W klasie C# zdefiniowano dwie metody Oblicz o różnych listach parametrów. Jak nazywa się ten mechanizm?",
+    "answers": [
+      "Przeciążanie metod",
+      "Dziedziczenie",
+      "Przesłanianie pola",
+      "Implementacja interfejsu"
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 13,
+    "text": "Co pozwala wykonać różne implementacje tej samej metody wirtualnej zależnie od rzeczywistego typu obiektu?",
+    "answers": ["Konwersja tekstu", "Kompresja", "Indeksowanie", "Polimorfizm"],
+    "correct": "D"
+  },
+  {
+    "id": 14,
+    "text": "Jaką rolę pełni konstruktor instancji?",
+    "answers": [
+      "Zwalnia zasoby po zamknięciu programu",
+      "Przechwytuje wszystkie wyjątki",
+      "Tworzy dokumentację API",
+      "Inicjalizuje tworzony obiekt"
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 15,
+    "text": "Którym słowem w C# oznacza się metodę zastępującą odziedziczoną implementację wirtualną?",
+    "answers": ["new", "override", "static", "readonly"],
+    "correct": "B"
+  },
+  {
+    "id": 16,
+    "text": "Która konstrukcja w Javie pozwala klasie zadeklarować realizację interfejsu Runnable?",
+    "answers": [
+      "extends Runnable",
+      "uses Runnable",
+      "inherits Runnable",
+      "implements Runnable"
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 17,
+    "text": "Który fragment obsługi wyjątków w Javie służy do przechwycenia wyjątku określonego typu?",
+    "answers": ["try", "catch", "throw", "final"],
+    "correct": "B"
+  },
+  {
+    "id": 18,
+    "text": "Co oznacza static przy deklaracji pola klasy w Javie?",
+    "answers": [
+      "Pole można zapisać tylko raz",
+      "Pole należy do klasy i jest wspólne dla jej instancji",
+      "Pole jest zawsze prywatne",
+      "Pole jest usuwane po wywołaniu metody"
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 19,
+    "text": "Co w Pythonie zwróci wyrażenie len([10, 20, 30][1:])?",
+    "answers": ["1", "3", "30", "2"],
+    "correct": "D"
+  },
+  {
+    "id": 20,
+    "text": "Który typ w Pythonie przechowuje pary klucz–wartość?",
+    "answers": ["dict", "tuple", "list", "set"],
+    "correct": "A"
+  },
+  {
+    "id": 21,
+    "text": "Jak zapisać tekst z polskimi znakami w pliku tak, aby inne narzędzie odczytujące UTF-8 poprawnie go zinterpretowało?",
+    "answers": [
+      "Zastąpić spacje tabulatorami",
+      "Zmienić rozszerzenie na .bin",
+      "Użyć kodowania UTF-8",
+      "Usunąć ostatni wiersz"
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 22,
+    "text": "Co tworzy serializacja obiektu do JSON?",
+    "answers": [
+      "Indeks bazy danych",
+      "Kopię procesu",
+      "Tekstową reprezentację danych",
+      "Nową klasę pochodną"
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 23,
+    "text": "Który zapis jest poprawnym dokumentem JSON?",
+    "answers": ["{id: 5}", "{'id': 5}", "{\"id\": 5,}", "{\"id\": 5}"],
+    "correct": "D"
+  },
+  {
+    "id": 24,
+    "text": "Która metoda HTTP służy standardowo do pobrania reprezentacji zasobu bez żądania zmiany jego stanu?",
+    "answers": ["PATCH", "DELETE", "POST", "GET"],
+    "correct": "D"
+  },
+  {
+    "id": 25,
+    "text": "Klient pyta o zasób, którego serwer nie znalazł. Który kod HTTP odpowiada tej sytuacji?",
+    "answers": ["201", "404", "204", "500"],
+    "correct": "B"
+  },
+  {
+    "id": 26,
+    "text": "Która klauzula SQL sortuje wynik zapytania według kolumny cena malejąco?",
+    "answers": [
+      "ORDER BY cena DESC",
+      "GROUP BY cena",
+      "ORDER BY cena ASC",
+      "WHERE cena DESC"
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 27,
+    "text": "Jak policzyć wszystkie wiersze w tabeli Produkty, łącznie z wierszami zawierającymi NULL w kolumnie opis?",
+    "answers": [
+      "SELECT SUM(opis) FROM Produkty",
+      "SELECT COUNT(opis) FROM Produkty",
+      "SELECT MAX(opis) FROM Produkty",
+      "SELECT COUNT(*) FROM Produkty"
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 28,
+    "text": "Co zapewnia klucz obcy w relacyjnej bazie danych przy włączonej kontroli więzów?",
+    "answers": [
+      "Spójność odwołań między tabelami",
+      "Szyfrowanie rekordów",
+      "Automatyczne sortowanie",
+      "Generowanie kopii zapasowej"
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 29,
+    "text": "Jaką operacją wycofasz niezatwierdzone zmiany w bieżącej transakcji SQL?",
+    "answers": ["COMMIT", "GRANT", "SELECT", "ROLLBACK"],
+    "correct": "D"
+  },
+  {
+    "id": 30,
+    "text": "Które zapytanie zwróci jedynie różne miasta z tabeli Adresy?",
+    "answers": [
+      "SELECT DISTINCT miasto FROM Adresy",
+      "SELECT ALL miasto FROM Adresy",
+      "SELECT miasto FROM Adresy ORDER BY miasto",
+      "SELECT COUNT(miasto) FROM Adresy"
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 31,
+    "text": "Co daje użycie parametrów zapytania SQL przy przekazywaniu tekstu z formularza?",
+    "answers": [
+      "Zmienia kodowanie bazy",
+      "Oddziela wartości danych od instrukcji SQL",
+      "Wyłącza kontrolę typów",
+      "Usuwa potrzebę połączenia z bazą"
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 32,
+    "text": "Który test sprawdza pojedynczą funkcję obliczającą rabat w izolacji od pozostałych modułów?",
+    "answers": [
+      "Test obciążeniowy",
+      "Test akceptacyjny",
+      "Test integracyjny",
+      "Test jednostkowy"
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 33,
+    "text": "Jak nazywa się ponowne wykonanie testów po poprawce w celu wykrycia usterek w istniejących funkcjach?",
+    "answers": [
+      "Profilowanie pamięci",
+      "Kompilacja przyrostowa",
+      "Testowanie regresji",
+      "Analiza wymagań"
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 34,
+    "text": "Pole przyjmuje liczby całkowite od 1 do 100 włącznie. Który zestaw sprawdzi obie granice oraz najbliższe wartości poza nimi?",
+    "answers": [
+      "0, 1, 100, 101",
+      "1, 25, 50, 75",
+      "2, 3, 98, 99",
+      "10, 20, 30, 40"
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 35,
+    "text": "Który element testu automatycznego porównuje wynik rzeczywisty z oczekiwanym?",
+    "answers": [
+      "Generator dokumentacji",
+      "Kompilator",
+      "Asercja",
+      "Konsolidator"
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 36,
+    "text": "Co umożliwia punkt przerwania w debuggerze?",
+    "answers": [
+      "Usunięcie kodu źródłowego",
+      "Wstrzymanie wykonania i sprawdzenie zmiennych",
+      "Utworzenie gałęzi Git",
+      "Zmianę wersji kompilatora"
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 37,
+    "text": "Jakim poleceniem Git sprawdzisz bieżącą gałąź i stan zmian w katalogu roboczym?",
+    "answers": ["git init", "git clone", "git status", "git fetch"],
+    "correct": "C"
+  },
+  {
+    "id": 38,
+    "text": "Które polecenie dodaje zmodyfikowany plik app.ts do indeksu Git przed zatwierdzeniem?",
+    "answers": [
+      "git log app.ts",
+      "git add app.ts",
+      "git show app.ts",
+      "git diff app.ts"
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 39,
+    "text": "Który diagram UML pokazuje wymianę komunikatów między obiektami w kolejności czasowej?",
+    "answers": [
+      "Diagram pakietów",
+      "Diagram klas",
+      "Diagram wdrożenia",
+      "Diagram sekwencji"
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 40,
+    "text": "W modelu MVC który element odpowiada za prezentację danych użytkownikowi?",
+    "answers": ["Model", "Widok", "Repozytorium", "Kontroler bazy"],
+    "correct": "B"
+  },
+  {
+    "id": 41,
+    "text": "Która jednostka Androida uwzględnia preferowaną przez użytkownika skalę tekstu przy określaniu rozmiaru czcionki?",
+    "answers": ["px", "mm", "sp", "in"],
+    "correct": "C"
+  },
+  {
+    "id": 42,
+    "text": "Który mechanizm Androida służy do uruchomienia innej aktywności przez startActivity?",
+    "answers": ["Cursor", "Bitmap", "Toast", "Intent"],
+    "correct": "D"
+  },
+  {
+    "id": 43,
+    "text": "Aplikacja pobiera duży plik. Jak zachować płynność interfejsu podczas pobierania?",
+    "answers": [
+      "Zablokować obsługę zdarzeń",
+      "Wykonać pobieranie asynchronicznie bez blokowania wątku UI",
+      "Czekać w pętli na wątku UI",
+      "Odświeżać okno po każdym bajcie"
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 44,
+    "text": "Co należy udostępnić czytnikowi ekranu dla przycisku z samą ikoną kosza?",
+    "answers": [
+      "Nazwę opisującą akcję usuwania",
+      "Kolor obramowania",
+      "Rozmiar pliku ikony",
+      "Identyfikator procesu"
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 45,
+    "text": "Który element WPF umożliwia rozmieszczenie kontrolek w wierszach i kolumnach?",
+    "answers": ["TextBlock", "Button", "Grid", "CheckBox"],
+    "correct": "C"
+  },
+  {
+    "id": 46,
+    "text": "Który mechanizm WPF łączy właściwość kontrolki z właściwością źródła danych?",
+    "answers": [
+      "Routing sieciowy",
+      "Wiązanie danych",
+      "Kompresja zasobów",
+      "Dziedziczenie wielokrotne"
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 47,
+    "text": "Który typ dokumentacji powinien opisywać argumenty, wartość zwracaną i wyjątki funkcji dla innych programistów?",
+    "answers": [
+      "Plan sprzedaży",
+      "Instrukcja instalacji drukarki",
+      "Harmonogram urlopów",
+      "Dokumentacja API"
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 48,
+    "text": "Co pozwala ustalić plik blokady zależności package-lock.json podczas wykonywania npm ci?",
+    "answers": [
+      "Liczbę aktywnych użytkowników",
+      "Rozdzielczość ekranu",
+      "Numer portu HTTP",
+      "Dokładne wersje instalowanych zależności"
+    ],
+    "correct": "D"
+  }
+]
