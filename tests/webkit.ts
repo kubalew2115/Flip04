@@ -1,4 +1,4 @@
-﻿import { webkit, devices } from 'playwright'
+import { webkit, devices } from 'playwright'
 import assert from 'node:assert/strict'
 const browser = await webkit.launch()
 try {
@@ -16,7 +16,14 @@ try {
   await page.locator('textarea').waitFor()
   await page.getByRole('button', { name: 'Zamknij' }).tap()
   await page.locator('.hint').tap()
-  await page.waitForTimeout(700)
+  await page.locator('.track').evaluate(async (track) => {
+    const [snap] = track.getAnimations()
+    if (!snap) throw new Error('Missing native slide animation')
+    await snap.finished
+    const active = track.querySelector('article[aria-hidden=false]')!
+    if (Math.abs(active.getBoundingClientRect().top - track.getBoundingClientRect().top) > 1)
+      throw new Error('Slide did not settle at the viewport edge')
+  })
   await page.getByRole('button', { name: 'Powiększ ilustrację' }).tap()
   await page.locator('.tools').waitFor()
   await page.reload()

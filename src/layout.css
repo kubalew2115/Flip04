@@ -77,13 +77,14 @@ h3,
   touch-action: pinch-zoom;
 }
 .track {
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
   height: 100%;
   position: relative;
 }
 .slide {
   position: absolute;
-  inset: 0;
-  will-change: transform;
+  inset-inline: 0;
   height: 100%;
   overflow: auto;
   overscroll-behavior: contain;

@@ -1,10 +1,4 @@
-import {
-  animate,
-  motion,
-  useMotionValue,
-  useTransform,
-  type MotionValue,
-} from 'motion/react'
+import { motion } from 'motion/react'
 import { useLayoutEffect, useRef, useEffect, useState } from 'react'
 import {
   ArrowDown,
@@ -58,25 +52,20 @@ function Slide({
   open,
   save,
   n,
-  position,
+  slot,
 }: Props & {
   c: Card
   current: boolean
   n: number
-  position: MotionValue<number>
+  slot: number
 }) {
-  // A fixed slot keeps the same screen position when React recycles its neighbours.
-  const transform = useTransform(
-    position,
-    (page) => 'translate3d(0,' + (n - page) * 100 + '%,0)',
-  )
   const initialPick = useRef(c.pick)
   const q = question(c.id),
     r = s.records[c.id],
     answered = c.pick !== undefined && !s.exam
   return (
-    <motion.article
-      style={{ transform }}
+    <article
+      style={{ top: slot * 100 + '%' }}
       className="slide"
       inert={!current}
       aria-hidden={!current}
@@ -179,7 +168,7 @@ function Slide({
           })}
         </div>
       </div>
-    </motion.article>
+    </article>
   )
 }
 export function Feed(props: Props) {
@@ -187,7 +176,9 @@ export function Feed(props: Props) {
   const f = active(s),
     index = f.index
   const box = useRef<HTMLDivElement>(null),
-    position = useMotionValue(index)
+    track = useRef<HTMLDivElement>(null),
+    animation = useRef<Animation | null>(null),
+    displacement = useRef(0)
   const [settled, setSettled] = useState(index)
   const [more, setMore] = useState(false)
   const prev = useRef(index),
@@ -195,6 +186,7 @@ export function Feed(props: Props) {
     lastWheel = useRef(0),
     sum = useRef(0)
   const drag = useRef<{
+    height: number
     origin: number
     start: number
     last: number
@@ -219,22 +211,45 @@ export function Feed(props: Props) {
       el.removeEventListener('scroll', update)
     }
   }, [index, f.cards[index].id])
+  const translate = (pages: number) => 'translate3d(0,' + pages * 100 + '%,0)'
+  // Only sample the compositor when a new gesture interrupts the snap.
+  function freeze(height?: number) {
+    const running = animation.current
+    if (running) {
+      const matrix = getComputedStyle(track.current!).transform
+      const size = height ?? track.current!.getBoundingClientRect().height
+      displacement.current =
+        matrix === 'none' || !size ? 0 : new DOMMatrixReadOnly(matrix).m42 / size
+      running.cancel()
+      animation.current = null
+    }
+    return displacement.current
+  }
   function snap() {
-    position.stop()
-    const remaining = Math.abs(index - position.get())
-    if (!s.effects || remaining < 0.001 || Math.abs(index - prev.current) > 1) {
-      position.jump(index)
+    const node = track.current!
+    const delta = index - prev.current
+    const from = freeze() + delta
+    displacement.current = 0
+    node.style.transform = translate(0)
+    if (!s.effects || Math.abs(from) < 0.001 || Math.abs(delta) > 1) {
       setSettled(index)
       return
     }
-    // A rapid series of keys can advance beyond the preloaded window.
-    if (remaining > 2) position.jump(index - Math.sign(index - position.get()))
-    animate(position, index, {
-      type: 'tween',
-      duration: 0.16 + 0.18 * Math.min(remaining, 1),
-      ease: [0.22, 0.68, 0.32, 1],
-      onComplete: () => setSettled(index),
-    })
+    const start = Math.abs(from) > 2 ? Math.sign(from) : from
+    const running = node.animate(
+      [{ transform: translate(start) }, { transform: translate(0) }],
+      {
+        duration: 145 + 165 * Math.min(Math.abs(start), 1),
+        easing: 'cubic-bezier(0.24, 0.66, 0.34, 1)',
+        fill: 'backwards',
+      },
+    )
+    animation.current = running
+    running.onfinish = () => {
+      if (animation.current !== running) return
+      animation.current = null
+      setSettled(index)
+    }
   }
   useLayoutEffect(() => {
     if (index !== prev.current) {
@@ -335,7 +350,8 @@ export function Feed(props: Props) {
           }
           if (e.pointerType === 'mouse') return
           drag.current = {
-            origin: position.get(),
+            origin: 0,
+            height: 0,
             start: e.clientY,
             last: e.clientY,
             t: e.timeStamp,
@@ -348,34 +364,32 @@ export function Feed(props: Props) {
           const a = drag.current
           if (!a || !e.isPrimary) return
           const distance = e.clientY - a.start,
-            el = current(),
             dy = e.clientY - a.last
           if (!a.moved) {
             if (Math.abs(distance) < 6) return
             a.moved = true
-            a.origin = position.get()
+            const el = current()
+            a.height = e.currentTarget.getBoundingClientRect().height
             suppress.current = true
             a.scroll =
               distance < 0
                 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1
                 : el.scrollTop > 1
+            if (!a.scroll) a.origin = freeze(a.height)
             e.currentTarget.setPointerCapture(e.pointerId)
           }
           a.v = 0.35 * a.v + (0.65 * dy) / Math.max(4, e.timeStamp - a.t)
           a.t = e.timeStamp
           a.last = e.clientY
           if (a.scroll) {
-            el.scrollTop -= dy
+            current().scrollTop -= dy
             return
           }
-          position.stop()
           const resistance =
             (distance > 0 && !index) || (distance < 0 && last) ? 0.25 : 1
-          const target =
-            a.origin -
-            (distance * resistance) /
-              box.current!.getBoundingClientRect().height
-          position.set(Math.max(index - 1, Math.min(index + 1, target)))
+          const target = a.origin + (distance * resistance) / a.height
+          displacement.current = Math.max(-1, Math.min(1, target))
+          track.current!.style.transform = translate(displacement.current)
         }}
         onPointerCancel={() => {
           drag.current = null
@@ -401,20 +415,20 @@ export function Feed(props: Props) {
           }
           const d = e.clientY - a.start
           if (
-            Math.abs(d) > Math.min(110, box.current!.clientHeight * 0.18) ||
+            Math.abs(d) > Math.min(110, a.height * 0.18) ||
             (Math.abs(d) > 22 && v * d > 0 && Math.abs(v) > 0.48)
           )
             step(-Math.sign(d))
           else snap()
         }}
       >
-        <div className="track">
+        <div ref={track} className="track">
           {cards.map((c, i) => (
             <Slide
               key={offset + i + '-' + c.id}
               {...props}
               c={c}
-              position={position}
+              slot={offset + i - index}
               n={offset + i}
               current={offset + i === index}
             />
