@@ -201,7 +201,7 @@ function App({ initial }: { initial: State }) {
   useEffect(() => {
     document
       .querySelector('meta[name=theme-color]')
-      ?.setAttribute('content', dark ? '#09090f' : '#f8f7ff')
+      ?.setAttribute('content', dark ? '#0c2964' : '#86b5ee')
   }, [dark])
   const themeSwitch = (
     <button

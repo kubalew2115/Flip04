@@ -2,7 +2,7 @@ import sharp from 'sharp'
 for (const n of [180, 192, 512]) {
   const size = Math.round(n * 0.76)
   await sharp({
-    create: { width: n, height: n, channels: 4, background: '#100e20' },
+    create: { width: n, height: n, channels: 4, background: '#0c2964' },
   })
     .composite([
       {

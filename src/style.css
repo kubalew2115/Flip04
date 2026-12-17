@@ -187,7 +187,7 @@ dialog::backdrop {
 .item[aria-checked='true'] i,
 .marked {
   color: white;
-  background: #7546d8;
+  background: #1752a1;
 }
 .item[aria-checked='true'] i:before {
   transform: translateX(16px);
@@ -210,7 +210,7 @@ textarea {
 .primary {
   justify-content: center;
   color: white;
-  background: #7546d8;
+  background: #1752a1;
   font-weight: 750;
 }
 .primary:hover {
@@ -299,7 +299,7 @@ textarea {
   position: absolute;
 }
 .party i:nth-child(even) {
-  background: #22d3ee;
+  background: #a5d7ff;
 }
 .party i:nth-child(3n) {
   background: #ffd667;
@@ -428,21 +428,24 @@ section .item {
   }
 }
 .app {
-  --paper: #f8f7ff;
-  --ink: #19152a;
-  --muted: #67627c;
-  --soft: white;
+  --paper: #fff;
+  --ink: #0a1424;
+  --muted: #49586e;
+  --soft: #f4f6f9;
   --tile: #fff;
-  --line: #e4e0f0;
-  --select: #eee6ff;
-  --accent: #7341cf;
-  --ring: #bdb5ce;
+  --line: #112b5012;
+  --select: #e0ebfc;
+  --accent: #104895;
+  --ring: #a9b5c6;
   --ok: #09774c;
   --no: #bb2445;
   --gold: #ab6005;
-  --cyan: #00718c;
-  --fire: #b4470b;
-  --glow: #e3d5ff91;
+  --cyan: #0a397b;
+  --sky: #86b5ee;
+  --haze: #d3e8ff;
+  --mist: #eff6ff;
+  --glass: #ffffff66;
+  --high: #163d74;
   --width: 690px;
   --pad: clamp(18px, 4.7vw, 32px);
   height: 100dvh;
@@ -462,21 +465,24 @@ section .item {
 }
 .app[data-theme='dark'] {
   color-scheme: dark;
-  --paper: #09090f;
-  --ink: #f8f8ff;
-  --muted: #a19eb7;
-  --soft: #191923;
-  --tile: #252434;
+  --paper: #070a10;
+  --ink: #fcfdff;
+  --muted: #afbdd1;
+  --soft: #151c27;
+  --tile: #243049;
   --line: #ffffff12;
-  --select: #342752;
-  --accent: #b794ff;
-  --ring: #514d64;
+  --select: #243c5e;
+  --accent: #a6ceff;
+  --ring: #55677f;
   --ok: #30d67e;
   --no: #ff5472;
   --gold: #ffd08c;
-  --cyan: #44d9f4;
-  --fire: #ffab4a;
-  --glow: #45257945;
+  --cyan: #cfeaff;
+  --sky: #0c2964;
+  --haze: #3872b1;
+  --mist: #142c4f;
+  --glass: #ffffff16;
+  --high: #ecf5ff;
 }
 .app:before,
 .app:after {
@@ -486,17 +492,69 @@ section .item {
   pointer-events: none;
   z-index: -1;
 }
+
 .app:before {
   background:
-    radial-gradient(ellipse 66% 47% at 62% 34%, var(--glow), transparent),
-    radial-gradient(ellipse 48% 58% at 0% 50%, var(--glow), transparent);
-  opacity: 0.78;
+    radial-gradient(ellipse 85% 32% at 8% 23%, var(--haze), transparent 90%),
+    linear-gradient(172deg, var(--sky), var(--mist) 34%, var(--paper) 64%);
 }
 .app:after {
-  background: radial-gradient(var(--accent) 0.7px, transparent 0.95px)
-    center/26px 26px;
-  opacity: 0.13;
-  mask-image: linear-gradient(transparent 6%, black 34%, transparent 86%);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23g)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+  opacity: 0.23;
+  mix-blend-mode: overlay;
+  mask-image: linear-gradient(black, transparent 72%);
+}
+.app header .logo span,
+.app .daily > svg,
+.app .tag,
+.app .daily em,
+.app header .tabs button:not(.active),
+.app header .actions button,
+.app header .theme {
+  color: var(--high);
+}
+.app .tabs .active:after {
+  background: var(--ink);
+}
+.app header .actions .fire,
+.app header .actions .exam,
+.app header .time,
+.app .mini button:not([aria-pressed='true']) {
+  background: var(--glass);
+  border-color: #ffffff20;
+  color: var(--ink);
+}
+.app .fire svg {
+  fill: currentColor;
+  stroke: currentColor;
+}
+.app .daily .bar,
+main > .bar {
+  background: color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.app[data-theme='dark'] .daily .bar div {
+  background: linear-gradient(90deg, #81c2ff, #fff);
+}
+.app .primary {
+  background: linear-gradient(108deg, #112c56, #2966ad 55%, #14386c);
+}
+.app .primary:hover {
+  background: #1d5197;
+}
+.app .page h2,
+.app .activity {
+  color: var(--ink);
+}
+.app .activity small,
+.app .chartResult,
+.app .activity .chartResult b {
+  color: var(--high);
+}
+.app .activity .periods button:not([aria-pressed='true']) {
+  color: var(--muted);
+}
+.app .activity .chart button:not([aria-pressed='true']) i {
+  background: color-mix(in srgb, var(--high) 48%, transparent);
 }
 header {
   width: min(100%, 1230px);
@@ -560,8 +618,8 @@ aside button,
   width: 32px;
   height: 3px;
   border-radius: 4px;
-  background: #a577ff;
-  box-shadow: 0 0 15px #8b5cf699;
+  background: var(--accent);
+  box-shadow: 0 0 15px #82bfff66;
 }
 .actions {
   gap: 7px;
@@ -584,17 +642,11 @@ aside button,
   color: var(--ink);
 }
 .actions .fire {
-  color: var(--fire);
-  background: color-mix(in srgb, #ff862b 11%, var(--paper));
-  border-color: #fc853226;
   font-size: 16px;
   font-weight: 780;
   margin: 0 5px;
 }
-.fire svg {
-  fill: #ff862b;
-  stroke: var(--fire);
-}
+
 header:has(.time) {
   gap: 8px;
 }
@@ -649,7 +701,7 @@ h3 svg {
 .bar div {
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #804bf6, #bb93ff);
+  background: linear-gradient(90deg, #246bc3, #a5d7ff);
 }
 .daily .bar {
   margin: 0 4px;
@@ -809,7 +861,7 @@ nav .active {
   color: var(--accent);
 }
 nav .active svg {
-  fill: #8b5cf623;
+  fill: #60a5fa24;
   stroke-width: 2.2;
 }
 .page {
