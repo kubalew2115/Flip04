@@ -1,4 +1,10 @@
-import { animate, motion, useMotionValue } from 'motion/react'
+import {
+  animate,
+  motion,
+  useMotionValue,
+  useTransform,
+  type MotionValue,
+} from 'motion/react'
 import { useLayoutEffect, useRef, useEffect, useState } from 'react'
 import {
   ArrowDown,
@@ -52,13 +58,29 @@ function Slide({
   open,
   save,
   n,
-}: Props & { c: Card; current: boolean; n: number }) {
+  position,
+}: Props & {
+  c: Card
+  current: boolean
+  n: number
+  position: MotionValue<number>
+}) {
+  // A fixed slot keeps the same screen position when React recycles its neighbours.
+  const transform = useTransform(
+    position,
+    (page) => 'translate3d(0,' + (n - page) * 100 + '%,0)',
+  )
   const initialPick = useRef(c.pick)
   const q = question(c.id),
     r = s.records[c.id],
     answered = c.pick !== undefined && !s.exam
   return (
-    <article className="slide" inert={!current} aria-hidden={!current}>
+    <motion.article
+      style={{ transform }}
+      className="slide"
+      inert={!current}
+      aria-hidden={!current}
+    >
       <div className="sheet">
         <div
           className={
@@ -157,7 +179,7 @@ function Slide({
           })}
         </div>
       </div>
-    </article>
+    </motion.article>
   )
 }
 export function Feed(props: Props) {
@@ -165,13 +187,15 @@ export function Feed(props: Props) {
   const f = active(s),
     index = f.index
   const box = useRef<HTMLDivElement>(null),
-    y = useMotionValue(0)
+    position = useMotionValue(index)
+  const [settled, setSettled] = useState(index)
   const [more, setMore] = useState(false)
   const prev = useRef(index),
     lock = useRef(0),
     lastWheel = useRef(0),
     sum = useRef(0)
   const drag = useRef<{
+    origin: number
     start: number
     last: number
     t: number
@@ -195,28 +219,26 @@ export function Feed(props: Props) {
       el.removeEventListener('scroll', update)
     }
   }, [index, f.cards[index].id])
-  const snap = () =>
-    animate(
-      y,
-      0,
-      s.effects
-        ? { type: 'spring', stiffness: 380, damping: 37 }
-        : { duration: 0 },
-    )
+  function snap() {
+    position.stop()
+    const remaining = Math.abs(index - position.get())
+    if (!s.effects || remaining < 0.001 || Math.abs(index - prev.current) > 1) {
+      position.jump(index)
+      setSettled(index)
+      return
+    }
+    // A rapid series of keys can advance beyond the preloaded window.
+    if (remaining > 2) position.jump(index - Math.sign(index - position.get()))
+    animate(position, index, {
+      type: 'tween',
+      duration: 0.16 + 0.18 * Math.min(remaining, 1),
+      ease: [0.22, 0.68, 0.32, 1],
+      onComplete: () => setSettled(index),
+    })
+  }
   useLayoutEffect(() => {
-    const delta = index - prev.current
-    if (delta) {
-      y.set(
-        Math.abs(delta) > 1
-          ? 0
-          : Math.max(
-              -box.current!.clientHeight,
-              Math.min(
-                box.current!.clientHeight,
-                y.get() + delta * box.current!.clientHeight,
-              ),
-            ),
-      )
+    if (index !== prev.current) {
+      drag.current = null
       snap()
       prev.current = index
     }
@@ -251,7 +273,7 @@ export function Feed(props: Props) {
       if (t - lastWheel.current > 150) sum.current = 0
       lastWheel.current = t
       if (t < lock.current) {
-        lock.current = Math.max(lock.current, t + 105)
+        lock.current = Math.max(lock.current, t + 150)
         return
       }
       if (
@@ -278,10 +300,11 @@ export function Feed(props: Props) {
     }
   })
   const last = f !== s.home && index === f.cards.length - 1
-  const cards = f.cards.slice(Math.max(0, index - 1), index + 2)
+  // Keep the trailing card until an interrupted swipe has finished.
+  const offset = Math.max(0, index - (settled < index - 1 ? 2 : 1))
+  const cards = f.cards.slice(offset, index + (settled > index + 1 ? 3 : 2))
   if (f === s.home && index === f.cards.length - 1)
     cards.push({ id: nextId(s) })
-  const offset = Math.max(0, index - 1)
   const suppress = useRef(false)
   // PointerUp obsługuje dotknięcie. Nie powtarzaj kliknięcia na otwartym właśnie dialogu.
   useEffect(() => {
@@ -312,6 +335,7 @@ export function Feed(props: Props) {
           }
           if (e.pointerType === 'mouse') return
           drag.current = {
+            origin: position.get(),
             start: e.clientY,
             last: e.clientY,
             t: e.timeStamp,
@@ -329,6 +353,7 @@ export function Feed(props: Props) {
           if (!a.moved) {
             if (Math.abs(distance) < 6) return
             a.moved = true
+            a.origin = position.get()
             suppress.current = true
             a.scroll =
               distance < 0
@@ -343,11 +368,14 @@ export function Feed(props: Props) {
             el.scrollTop -= dy
             return
           }
-          y.stop()
-          y.set(
-            distance *
-              ((distance > 0 && !index) || (distance < 0 && last) ? 0.25 : 1),
-          )
+          position.stop()
+          const resistance =
+            (distance > 0 && !index) || (distance < 0 && last) ? 0.25 : 1
+          const target =
+            a.origin -
+            (distance * resistance) /
+              box.current!.getBoundingClientRect().height
+          position.set(Math.max(index - 1, Math.min(index + 1, target)))
         }}
         onPointerCancel={() => {
           drag.current = null
@@ -380,17 +408,18 @@ export function Feed(props: Props) {
           else snap()
         }}
       >
-        <motion.div style={{ y, top: index ? '-100%' : 0 }} className="track">
+        <div className="track">
           {cards.map((c, i) => (
             <Slide
               key={offset + i + '-' + c.id}
               {...props}
               c={c}
+              position={position}
               n={offset + i}
               current={offset + i === index}
             />
           ))}
-        </motion.div>
+        </div>
       </div>
       <aside>
         <button

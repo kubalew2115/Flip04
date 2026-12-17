@@ -79,9 +79,11 @@ h3,
 .track {
   height: 100%;
   position: relative;
-  will-change: transform;
 }
 .slide {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
   height: 100%;
   overflow: auto;
   overscroll-behavior: contain;

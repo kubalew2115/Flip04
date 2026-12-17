@@ -1,4 +1,4 @@
-﻿# Testy wdrożenia Flip04
+# Testy wdrożenia Flip04
 
 Sprawdzone lokalnie 17 grudnia 2026 na Windows, Node.js 22.13.0.
 
@@ -7,8 +7,10 @@ Sprawdzone lokalnie 17 grudnia 2026 na Windows, Node.js 22.13.0.
 | Czysty folder bez prywatnej bazy | npm ci, npm test i npm run build zakończone powodzeniem |
 | Zgodność paczek | 21 plików publicznego dist identyczne bajt po bajcie w pełnym i odseparowanym projekcie |
 | Logika publicznego zestawu | 5/5 |
-| Chrome pod http://localhost:4184/Flip04/ | 9/9 |
-| Chrome w profilu prywatnym pod /Flip04/ | 9/9 |
+| Chrome pod http://localhost:4184/Flip04/ | 10/10 |
+| Chrome w profilu prywatnym pod /Flip04/ | 10/10 |
+| Przewijanie | Pomiar klatka po klatce, jeden ekran na gest, szybkie gesty w obu kierunkach |
+| Menu | Brak odstępu pod menu w sześciu rozmiarach okna |
 | WebKit z profilem iPhone 13 | Zaliczono dotyk, otwarcie dialogu i obrazu oraz powrót do karty z zachowaniem XP |
 | Zmiana wersji Service Workera | Po aktywacji nowego HTML offline zachowano kartę nr 2 i 10 XP |
 

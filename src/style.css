@@ -454,8 +454,8 @@ section .item {
   align-items: center;
   isolation: isolate;
   position: relative;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right)
-    env(safe-area-inset-bottom) env(safe-area-inset-left);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0
+    env(safe-area-inset-left);
   background: var(--paper);
   color: var(--ink);
   color-scheme: light;
@@ -834,11 +834,12 @@ aside {
 nav,
 .examNav {
   width: min(100%, 560px);
-  margin-bottom: 20px;
-  padding: 7px;
+  flex-shrink: 0;
+  padding: 7px 7px max(7px, env(safe-area-inset-bottom));
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--soft) 86%, var(--paper));
-  border-radius: 25px;
+  border-radius: 25px 25px 0 0;
+  border-bottom: 0;
   gap: 5px;
 }
 nav button {

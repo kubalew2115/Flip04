@@ -25,6 +25,13 @@ test('widoki', async ({ page: p }) => {
         el.clientHeight - el.scrollHeight,
       ])
     expect(area).toEqual([0, 0])
+    expect(
+      await p
+        .locator('nav')
+        .evaluate((el) =>
+          Math.abs(el.getBoundingClientRect().bottom - innerHeight),
+        ),
+    ).toBeLessThan(1)
   }
 })
 const answer = (i: number) => slide + ' .answer:nth-child(' + i + ')'
@@ -35,7 +42,7 @@ async function setup(p: Page) {
   await p.goto('./')
   await p.waitForSelector('.daily')
 }
-async function swipe(p: Page, from: number, to: number, x = 166) {
+async function swipe(p: Page, from: number, to: number, x = 166, settle = 500) {
   const session = await p.context().newCDPSession(p)
   const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', y: number) =>
     session.send('Input.dispatchTouchEvent', {
@@ -47,7 +54,7 @@ async function swipe(p: Page, from: number, to: number, x = 166) {
     await touch('touchMove', from + ((to - from) * i) / 6)
   await touch('touchEnd', to)
   await session.detach()
-  await p.waitForTimeout(500)
+  await p.waitForTimeout(settle)
 }
 test('gesty, odpowiedź, zapis, ponowne otwarcie i tryb offline', async ({
   page: p,
@@ -274,4 +281,68 @@ test('motyw jasny i ciemny • restart, ustawienia, statystyki', async ({
   await button(p, 'Włącz ciemny motyw').click()
   await p.reload()
   await expect(p.locator('.app')).toHaveAttribute('data-theme', 'dark')
+})
+
+test('gest przesuwa kartę tylko w jednym kierunku i o jeden ekran', async ({
+  page: p,
+}) => {
+  await setup(p)
+  await p.setViewportSize({ width: 430, height: 932 })
+  await p.evaluate(() => document.fonts.ready)
+  const tag = p.locator(slide + ' .tag')
+  for (const direction of [1, 1, -1, -1]) {
+    const next = await p
+      .locator(slide)
+      .evaluate(
+        (el, dir) =>
+          (dir === 1
+            ? el.nextElementSibling
+            : el.previousElementSibling)!.querySelector('.tag')!.textContent!,
+        direction,
+      )
+    await p.locator(slide).evaluate((el) => {
+      const root = el.closest('.viewport')!
+      const frames: number[] = []
+      const sample = () => {
+        const box = root.getBoundingClientRect()
+        frames.push((el.getBoundingClientRect().top - box.top) / box.height)
+      }
+      sample()
+      let id = 0
+      const tick = () => {
+        sample()
+        id = requestAnimationFrame(tick)
+      }
+      id = requestAnimationFrame(tick)
+      Object.assign(window, {
+        finishTrace: () => {
+          cancelAnimationFrame(id)
+          sample()
+          return frames
+        },
+      })
+    })
+    await swipe(p, direction === 1 ? 590 : 290, direction === 1 ? 290 : 590)
+    const frames = await p.evaluate(() =>
+      (
+        window as Window & typeof globalThis & { finishTrace: () => number[] }
+      ).finishTrace(),
+    )
+    const travel = frames.map((y) => -direction * y)
+    expect(travel.some((v) => v > 0.5 && v < 0.95)).toBe(true)
+    expect(travel.at(-1)).toBeCloseTo(1, 2)
+    expect(Math.min(...travel)).toBeGreaterThanOrEqual(-0.005)
+    expect(Math.max(...travel)).toBeLessThanOrEqual(1.005)
+    expect(travel.every((v, i) => !i || v >= travel[i - 1] - 0.005)).toBe(true)
+    await expect(tag).toHaveText(next)
+  }
+  await swipe(p, 590, 290, 180, 25)
+  const target = await p
+    .locator(slide)
+    .evaluate(
+      (el) => el.nextElementSibling!.querySelector('.tag')!.textContent!,
+    )
+  await swipe(p, 590, 290, 180)
+  await expect(tag).toHaveText(target)
+  await expect(p.locator('.slide')).toHaveCount(3)
 })
